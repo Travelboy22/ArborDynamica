@@ -394,15 +394,65 @@ def main():
         write_json(f"data/dttfc/worldgen/configured_feature/{wood}.json", feature)
         overridden.append(wood)
 
+    fixed = fix_dttfc_leaves_loot()
+
     write_json(f"assets/{MOD}/lang/en_us.json", dict(sorted(lang.items())))
     # Thick trunks (radius over 8) use a 48x48 "<rings>_thick" texture; tools/ThickRings.java makes the missing ones.
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "thick.txt"), "w", encoding="utf-8", newline="\n") as f:
         for t_ in sorted(thick):
             f.write(t_ + "\n")
+    print(f"{fixed} DT TFC leaves loot tables fixed")
     print(f"{len(trees)} AFC trees, {len(overridden)} TFC climates: {', '.join(overridden)}")
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "trees.txt"), "w", encoding="utf-8", newline="\n") as f:
         for t in trees:
             f.write(f"{t['name']} {TEMPLATE[t['name']]} {log_id(t['entry'], t['name'])} (entry: {log_id(t['entry'])})\n")
+
+
+def fix_dttfc_leaves_loot():
+    """Dynamic Trees TFC 3.0.1's leaves loot tables still use 1.20's match_tool predicate ("tag": "forge:shears" and
+    "enchantments": [...]). 1.21 ignores those fields, so the condition passes for any tool and bare hands get the
+    leaves block. Override each table with only those predicates rewritten in the 1.21 form; everything else is
+    copied unchanged. Tables already in the 1.21 form are left alone (not written), so a fixed DT TFC wins again."""
+    folder = os.path.join(DTTFC, "data/dttfc/loot_table/blocks")
+    count = 0
+    for fn in sorted(os.listdir(folder)):
+        if not fn.endswith("_leaves.json"):
+            continue
+        table = strip_comment(read_json(os.path.join(folder, fn)))
+        changed = [False]
+
+        def walk(node):
+            if isinstance(node, dict):
+                if node.get("condition") == "minecraft:match_tool" and isinstance(node.get("predicate"), dict):
+                    new = modern_tool_predicate(node["predicate"])
+                    if new != node["predicate"]:
+                        node["predicate"] = new
+                        changed[0] = True
+                for v in node.values():
+                    walk(v)
+            elif isinstance(node, list):
+                for v in node:
+                    walk(v)
+
+        walk(table)
+        if changed[0]:
+            write_json(f"data/dttfc/loot_table/blocks/{fn}", table)
+            count += 1
+    return count
+
+
+def modern_tool_predicate(pred):
+    """1.20 item predicate fields -> 1.21: "tag" -> "items": "#tag" (forge:shears -> c:tools/shear, NeoForge 1.21's common shears tag),
+    "enchantments" -> "predicates": {"minecraft:enchantments": [...]}."""
+    out = {k: v for k, v in pred.items() if k not in ("tag", "enchantments")}
+    if "tag" in pred:
+        tag = {"forge:shears": "c:tools/shear"}.get(pred["tag"], pred["tag"].replace("forge:", "c:"))
+        out["items"] = "#" + tag
+    if "enchantments" in pred:
+        out.setdefault("predicates", {})["minecraft:enchantments"] = [
+            {"enchantments": e["enchantment"], **({"levels": e["levels"]} if "levels" in e else {})}
+            for e in pred["enchantments"]]
+    return out
 
 
 def afc_leaf_variants(name):
@@ -441,7 +491,7 @@ TREE_LEAVES_LOOT = {"type": "dynamictrees:leaves", "pools": [
 def leaves_block_loot(primitive):
     return {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:alternatives", "children": [
         {"type": "minecraft:item", "name": primitive, "conditions": [{"condition": "minecraft:any_of", "terms": [
-            {"condition": "minecraft:match_tool", "predicate": {"items": "#c:tools/shears"}},
+            {"condition": "minecraft:match_tool", "predicate": {"items": "#c:tools/shear"}},
             {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:enchantments": [
                 {"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}},
         ]}]},

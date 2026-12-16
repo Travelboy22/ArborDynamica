@@ -24,6 +24,12 @@ exactly as their authors ship them; nothing in them is changed.
 
 Seeds are in TFC's Natural Blocks creative tab.
 
+## A fix for Dynamic Trees TFC
+Dynamic Trees TFC 3.0.1's leaves loot tables still use 1.20's tool conditions, which 1.21 doesn't read, so its
+leaves drop themselves when broken by hand. Arbor Dynamica overrides those 36 tables with the same entries and only
+the shears/Silk Touch conditions rewritten (`#c:tools/shear`, 1.21's enchantment predicate). They are generated from
+the Dynamic Trees TFC jar and only written while its tables still need it.
+
 ## What it doesn't do
 - AFC's own saplings stay AFC saplings and grow AFC's ordinary trees, the same way TFC saplings behave under
   Dynamic Trees TFC. Use the seeds for Dynamic Trees.

@@ -51,6 +51,9 @@ public final class DevCommands {
                         .then(Commands.argument("radius", IntegerArgumentType.integer(2, 8))
                             .executes(c -> tree(c.getSource(), net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "species"),
                                 BlockPosArgument.getLoadedBlockPos(c, "pos"), IntegerArgumentType.getInteger(c, "radius")))))))
+            .then(Commands.literal("breakleaves")
+                .then(Commands.argument("count", IntegerArgumentType.integer(1, 200))
+                    .executes(c -> breakLeaves(c.getSource(), IntegerArgumentType.getInteger(c, "count")))))
             .then(Commands.literal("check").executes(c -> check(c.getSource())))
             .then(Commands.literal("scan")
                 .then(Commands.argument("step", IntegerArgumentType.integer(64))
@@ -156,6 +159,28 @@ public final class DevCommands {
         }
         say(src, id + " at " + ground.toShortString() + " on " + level.getBlockState(ground).getBlock() + ": generated=" + ok
             + " branches=" + branches + " leaves=" + leaves);
+        return 1;
+    }
+
+    /** The player breaks up to count Dynamic Trees leaves near them through the normal survival break path. */
+    private static int breakLeaves(CommandSourceStack src, int count) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.server.level.ServerPlayer player = src.getPlayerOrException();
+        ServerLevel level = src.getLevel();
+        BlockPos at = player.blockPosition();
+        int broken = 0;
+        Map<String, Integer> kinds = new TreeMap<>();
+        for (BlockPos p : BlockPos.withinManhattan(at, 12, 20, 12)) {
+            if (broken >= count) break;
+            BlockState st = level.getBlockState(p);
+            if (st.getBlock() instanceof com.dtteam.dynamictrees.block.leaves.DynamicLeavesBlock) {
+                String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString();
+                if (player.gameMode.destroyBlock(p.immutable())) {
+                    broken++;
+                    kinds.merge(id, 1, Integer::sum);
+                }
+            }
+        }
+        say(src, "broke " + broken + " leaves with " + player.getMainHandItem() + ": " + kinds);
         return 1;
     }
 
