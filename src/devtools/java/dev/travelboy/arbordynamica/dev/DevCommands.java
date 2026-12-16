@@ -39,6 +39,18 @@ public final class DevCommands {
     @SubscribeEvent
     public static void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("arbordev").requires(s -> s.hasPermission(2))
+            .then(Commands.literal("spot")
+                .then(Commands.argument("x", IntegerArgumentType.integer())
+                    .then(Commands.argument("z", IntegerArgumentType.integer())
+                        .then(Commands.argument("radius", IntegerArgumentType.integer(0, 8))
+                            .executes(c -> spot(c.getSource(), IntegerArgumentType.getInteger(c, "x"),
+                                IntegerArgumentType.getInteger(c, "z"), IntegerArgumentType.getInteger(c, "radius")))))))
+            .then(Commands.literal("tree")
+                .then(Commands.argument("species", net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                    .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                        .then(Commands.argument("radius", IntegerArgumentType.integer(2, 8))
+                            .executes(c -> tree(c.getSource(), net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "species"),
+                                BlockPosArgument.getLoadedBlockPos(c, "pos"), IntegerArgumentType.getInteger(c, "radius")))))))
             .then(Commands.literal("check").executes(c -> check(c.getSource())))
             .then(Commands.literal("scan")
                 .then(Commands.argument("step", IntegerArgumentType.integer(64))
@@ -129,6 +141,34 @@ public final class DevCommands {
         return 1;
     }
 
+    /** Places one tree on the ground column at pos (worldgen style) and counts its branches and leaves. */
+    private static int tree(CommandSourceStack src, net.minecraft.resources.ResourceLocation id, BlockPos pos, int radius) {
+        ServerLevel level = src.getLevel();
+        Species s = Species.REGISTRY.get(id);
+        BlockPos ground = level.getHeightmapPos(Heightmap.Types.WORLD_SURFACE_WG, pos).below();
+        boolean ok = s.generate(new DynamicTreeGenerationContext(LevelContext.create(level), s, ground, ground.mutable(),
+            level.getBiome(ground), Direction.SOUTH, radius, true));
+        int branches = 0, leaves = 0;
+        for (BlockPos p : BlockPos.betweenClosed(ground.offset(-10, 0, -10), ground.offset(10, 40, 10))) {
+            BlockState st = level.getBlockState(p);
+            if (st.getBlock() instanceof com.dtteam.dynamictrees.block.branch.BranchBlock) branches++;
+            if (st.getBlock() instanceof com.dtteam.dynamictrees.block.leaves.DynamicLeavesBlock) leaves++;
+        }
+        say(src, id + " at " + ground.toShortString() + " on " + level.getBlockState(ground).getBlock() + ": generated=" + ok
+            + " branches=" + branches + " leaves=" + leaves);
+        return 1;
+    }
+
+    private static int spot(CommandSourceStack src, int x, int z, int radius) {
+        ServerLevel level = src.getLevel();
+        Map<String, Integer> here = new TreeMap<>();
+        for (int dx = -radius; dx <= radius; dx++)
+            for (int dz = -radius; dz <= radius; dz++)
+                countChunk(level, level.getChunk((x >> 4) + dx, (z >> 4) + dz), here);
+        say(src, "spot " + x + " " + z + ": " + here);
+        return 1;
+    }
+
     private static void countChunk(ServerLevel level, LevelChunk chunk, Map<String, Integer> counts) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
@@ -141,6 +181,10 @@ public final class DevCommands {
                     if (state.getBlock() instanceof SoilBlock soil) {
                         Species s = soil.getSpecies(state, level, pos.immutable());
                         counts.merge(s.getRegistryName().toString(), 1, Integer::sum);
+                        if (s == Species.NULL_SPECIES || s.getRegistryName().getPath().endsWith("_dead")) {
+                            LOG.info("[arbordev] {} at {}: soil {} above {} / {}", s.getRegistryName(), pos.toShortString(),
+                                state, chunk.getBlockState(pos.above()), level.getBlockState(pos.above(2)));
+                        }
                         break;
                     }
                 }

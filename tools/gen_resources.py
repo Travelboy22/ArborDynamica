@@ -220,6 +220,7 @@ def main():
     assert not missing, f"no template for {missing}"
 
     lang = {}
+    thick = set()
     forest, dead_forest = [], []
     branches, leaves_blocks, saplings = [], [], []
 
@@ -318,6 +319,13 @@ def main():
         sbark, srings = tex(slog, "stripped_log"), tex(slog, "stripped_log_top")
         for t_ in (bark, rings, sbark, srings):
             assert check_texture(t_), f"{name}: missing texture {t_}"
+        if fam.get("max_branch_radius", 8) > 8:
+            thick.update((rings, srings))
+        if fam.get("generate_surface_root"):
+            write_json(f"assets/{MOD}/models/block/{name}_root.json", {"loader": "dynamictrees:surface_root", "textures": {"bark": bark}})
+            write_json(f"assets/{MOD}/blockstates/{name}_root.json", {"variants": {"": {"model": f"{MOD}:block/{name}_root"}}})
+            write_json(f"data/{MOD}/loot_table/blocks/{name}_root.json", {"type": "minecraft:block", "pools": []})
+            lang[f"block.{MOD}.{name}_root"] = f"{title} Root"
         write_json(f"assets/{MOD}/models/block/{name}_branch.json", {"loader": "dynamictrees:branch", "textures": {"bark": bark, "rings": rings}})
         write_json(f"assets/{MOD}/models/block/stripped_{name}_branch.json", {"loader": "dynamictrees:branch", "textures": {"bark": sbark, "rings": srings}})
         dense = f"afc:block/wood/leaves/dense_leaves/{name}"
@@ -329,6 +337,7 @@ def main():
             "flower_offset": flower,
             **{k: {"parent": f"afc:block/wood/leaves/{k}/{name}"} for k in ("dense_leaves", "sparse_leaves", "bare", "blooming")},
         })
+        write_json(f"assets/{MOD}/models/item/{name}_branch.json", {"parent": "dynamictrees:item/branch", "textures": {"bark": bark, "rings": rings}})
         write_json(f"assets/{MOD}/models/item/{name}_seed.json", {"parent": "dynamictrees:item/standard_seed", "textures": {"layer0": f"{MOD}:item/seed/{name}"}})
         for b in (f"{name}_branch", f"stripped_{name}_branch", f"{name}_sapling"):
             write_json(f"assets/{MOD}/blockstates/{b}.json", {"variants": {"": {"model": f"{MOD}:block/{b}"}}})
@@ -376,6 +385,10 @@ def main():
         overridden.append(wood)
 
     write_json(f"assets/{MOD}/lang/en_us.json", dict(sorted(lang.items())))
+    # Thick trunks (radius over 8) use a 48x48 "<rings>_thick" texture; tools/ThickRings.java makes the missing ones.
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "thick.txt"), "w", encoding="utf-8", newline="\n") as f:
+        for t_ in sorted(thick):
+            f.write(t_ + "\n")
     print(f"{len(trees)} AFC trees, {len(overridden)} TFC climates: {', '.join(overridden)}")
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "trees.txt"), "w", encoding="utf-8", newline="\n") as f:
         for t in trees:

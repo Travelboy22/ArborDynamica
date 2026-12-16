@@ -1,7 +1,15 @@
 # Third-party material
 
 Arbor Dynamica's own code and data are MIT, Copyright (c) 2026 Travelboy22 (see LICENSE). It also contains the
-following material from other MIT-licensed projects.
+following material from other projects.
+
+## End-grain textures for thick trunks
+Trunks wider than one block need a 48x48 end texture. `tools/ThickRings.java` draws the missing ones from each
+log's own 16x16 end texture, and they ship under the log's own namespace:
+- `assets/afc/textures/block/wood/(stripped_)log_top/*_thick.png`, from ArborFirmaCraft's textures (Therighthon,
+  MIT).
+- `assets/tfc/textures/block/wood/(stripped_)log_top/douglas_fir_thick.png` and `pine_thick.png`, from
+  TerraFirmaCraft's textures (EUPL-1.2, https://github.com/TerraFirmaCraft/TerraFirmaCraft).
 
 ## Dynamic Trees TFC (Gaelmare and EERussianguy)
 https://github.com/Gaelmare/dynamictreestfc

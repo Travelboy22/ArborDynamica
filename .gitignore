@@ -34,3 +34,5 @@ mcp-client.log
 gametest-firmalife.log
 /run-pack/
 run-server.log
+build.log
+mcp-client.log
