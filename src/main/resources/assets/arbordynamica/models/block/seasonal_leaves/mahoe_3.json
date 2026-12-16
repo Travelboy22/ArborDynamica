@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": false,
+  "flower_offset": 0.19,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/mahoe"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/mahoe"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/mahoe"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/mahoe_3"
+  }
+}

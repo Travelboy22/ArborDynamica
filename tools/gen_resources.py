@@ -331,12 +331,22 @@ def main():
         dense = f"afc:block/wood/leaves/dense_leaves/{name}"
         write_json(f"assets/{MOD}/models/block/{name}_sapling.json", {"parent": "dynamictrees:block/smartmodel/sapling", "textures": {
             "particle": dense, "log": bark, "leaves": dense}})
-        write_json(f"assets/{MOD}/models/block/seasonal_leaves/{name}.json", {
-            "loader": f"{MOD}:seasonal_leaves",
-            "conifer": conifer,
-            "flower_offset": flower,
-            **{k: {"parent": f"afc:block/wood/leaves/{k}/{name}"} for k in ("dense_leaves", "sparse_leaves", "bare", "blooming")},
-        })
+        # Most AFC leaves have one blossom model; a few (hardy chestnut, mahoe) pick between weighted blossom
+        # variants in their blockstate. Mirror whichever AFC does.
+        leaf_variants = afc_leaf_variants(name)
+        for suffix, blooming, _ in leaf_variants:
+            write_json(f"assets/{MOD}/models/block/seasonal_leaves/{name}{suffix}.json", {
+                "loader": f"{MOD}:seasonal_leaves",
+                "conifer": conifer,
+                "flower_offset": flower,
+                **{k: {"parent": f"afc:block/wood/leaves/{k}/{name}"} for k in ("dense_leaves", "sparse_leaves", "bare")},
+                "blooming": {"parent": blooming},
+            })
+        if len(leaf_variants) == 1:
+            leaves_state = {"variants": {"": {"model": f"{MOD}:block/seasonal_leaves/{name}"}}}
+        else:
+            leaves_state = {"variants": {"": [{"model": f"{MOD}:block/seasonal_leaves/{name}{sfx}", "weight": w}
+                                              for sfx, _, w in leaf_variants]}}
         write_json(f"assets/{MOD}/models/item/{name}_branch.json", {"parent": "dynamictrees:item/branch", "textures": {"bark": bark, "rings": rings}})
         write_json(f"assets/{MOD}/models/item/{name}_seed.json", {"parent": "dynamictrees:item/standard_seed", "textures": {"layer0": f"{MOD}:item/seed/{name}"}})
         for b in (f"{name}_branch", f"stripped_{name}_branch", f"{name}_sapling"):
@@ -344,9 +354,9 @@ def main():
         if palm:
             write_palm_assets(name, log, conifer, flower)
         else:
-            write_json(f"assets/{MOD}/blockstates/{name}_leaves.json", {"variants": {"": {"model": f"{MOD}:block/seasonal_leaves/{name}"}}})
+            write_json(f"assets/{MOD}/blockstates/{name}_leaves.json", leaves_state)
         if has_ug:
-            write_json(f"assets/{MOD}/blockstates/{name}_undergrowth_leaves.json", {"variants": {"": {"model": f"{MOD}:block/seasonal_leaves/{name}"}}})
+            write_json(f"assets/{MOD}/blockstates/{name}_undergrowth_leaves.json", leaves_state)
 
         lang[f"block.{MOD}.{name}_branch"] = f"{title} Branch"
         lang[f"block.{MOD}.stripped_{name}_branch"] = f"Stripped {title} Branch"
@@ -393,6 +403,24 @@ def main():
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "trees.txt"), "w", encoding="utf-8", newline="\n") as f:
         for t in trees:
             f.write(f"{t['name']} {TEMPLATE[t['name']]} {log_id(t['entry'], t['name'])} (entry: {log_id(t['entry'])})\n")
+
+
+def afc_leaf_variants(name):
+    """(model suffix, blossom model, weight) for each leaves look AFC gives this tree."""
+    state = read_json(os.path.join(AFC, f"assets/afc/blockstates/wood/leaves/{name}.json"))
+    if "multipart" not in state:
+        return [("", f"afc:block/wood/leaves/blooming/{name}", 1)]
+    out = []
+    for part in state["multipart"]:
+        applies = part["apply"] if isinstance(part["apply"], list) else [part["apply"]]
+        for a in applies:
+            model = a["model"]
+            if "_dynamic_" not in model:
+                continue
+            path = model.split(":")[1]
+            m = read_json(os.path.join(AFC, "assets/afc/models", path + ".json"))
+            out.append(("_" + path.rsplit("_", 1)[1], m["blooming"]["parent"], a.get("weight", 1)))
+    return out
 
 
 def write_branch_loot(name, log):

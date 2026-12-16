@@ -1,7 +1,30 @@
 {
   "variants": {
-    "": {
-      "model": "arbordynamica:block/seasonal_leaves/hardy_chestnut"
-    }
+    "": [
+      {
+        "model": "arbordynamica:block/seasonal_leaves/hardy_chestnut_0",
+        "weight": 8
+      },
+      {
+        "model": "arbordynamica:block/seasonal_leaves/hardy_chestnut_1",
+        "weight": 5
+      },
+      {
+        "model": "arbordynamica:block/seasonal_leaves/hardy_chestnut_2",
+        "weight": 5
+      },
+      {
+        "model": "arbordynamica:block/seasonal_leaves/hardy_chestnut_3",
+        "weight": 5
+      },
+      {
+        "model": "arbordynamica:block/seasonal_leaves/hardy_chestnut_4",
+        "weight": 5
+      },
+      {
+        "model": "arbordynamica:block/seasonal_leaves/hardy_chestnut_5",
+        "weight": 12
+      }
+    ]
   }
 }

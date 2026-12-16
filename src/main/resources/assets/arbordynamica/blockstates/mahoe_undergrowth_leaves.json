@@ -1,7 +1,30 @@
 {
   "variants": {
-    "": {
-      "model": "arbordynamica:block/seasonal_leaves/mahoe"
-    }
+    "": [
+      {
+        "model": "arbordynamica:block/seasonal_leaves/mahoe_0",
+        "weight": 8
+      },
+      {
+        "model": "arbordynamica:block/seasonal_leaves/mahoe_1",
+        "weight": 5
+      },
+      {
+        "model": "arbordynamica:block/seasonal_leaves/mahoe_2",
+        "weight": 5
+      },
+      {
+        "model": "arbordynamica:block/seasonal_leaves/mahoe_3",
+        "weight": 5
+      },
+      {
+        "model": "arbordynamica:block/seasonal_leaves/mahoe_4",
+        "weight": 5
+      },
+      {
+        "model": "arbordynamica:block/seasonal_leaves/mahoe_5",
+        "weight": 12
+      }
+    ]
   }
 }

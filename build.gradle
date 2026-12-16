@@ -72,3 +72,16 @@ tasks.named('jar', Jar).configure {
     from('LICENSE') { rename { 'LICENSE_arbordynamica' } }
     from('THIRD_PARTY_NOTICES.md')
 }
+
+// Test-only jar with the /arbordev commands, for pack clones: gradlew devJar. Never released.
+sourceSets {
+    devjar {
+        compileClasspath += main.compileClasspath + main.output + devtools.output
+    }
+}
+tasks.register('devJar', Jar) {
+    archiveFileName = 'arbordevtools-dev.jar'
+    destinationDirectory = layout.buildDirectory.dir('devjar')
+    from sourceSets.devtools.output
+    from sourceSets.devjar.output
+}

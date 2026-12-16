@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": false,
+  "flower_offset": 0.2,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/hardy_chestnut"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/hardy_chestnut"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/hardy_chestnut"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/hardy_chestnut_1"
+  }
+}
