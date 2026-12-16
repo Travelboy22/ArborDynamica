@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": false,
+  "flower_offset": 0.22,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/iroko_teak"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/iroko_teak"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/iroko_teak"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/iroko_teak"
+  }
+}

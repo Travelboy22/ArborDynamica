@@ -1,0 +1,42 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": -0.4,
+        "max_temperature": 14.0,
+        "min_groundwater": 355,
+        "max_groundwater": 500,
+        "min_rain_variance": 0.1,
+        "max_rain_variance": 1,
+        "rain_variance_absolute": false,
+        "min_elevation": 60,
+        "max_elevation": 120
+      },
+      "groundcover": [
+        {
+          "block": "tfc:wood/twig/willow"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/weeping_willow"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:alfisol_disc",
+      "fallen_log": "tfc:wood/log/willow",
+      "fallen_leaves": "afc:wood/fallen_leaves/weeping_willow",
+      "bush_log": {
+        "Name": "tfc:wood/wood/willow",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/weeping_willow"
+    },
+    "species": "arbordynamica:weeping_willow",
+    "dead_species": "arbordynamica:weeping_willow_dead",
+    "undergrowth_species": "arbordynamica:weeping_willow_undergrowth"
+  }
+}

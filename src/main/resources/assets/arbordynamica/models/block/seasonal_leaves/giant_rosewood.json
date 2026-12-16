@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": false,
+  "flower_offset": 0.0,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/giant_rosewood"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/giant_rosewood"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/giant_rosewood"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/giant_rosewood"
+  }
+}

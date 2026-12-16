@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": false,
+  "flower_offset": 0.03,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/live_oak"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/live_oak"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/live_oak"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/live_oak"
+  }
+}

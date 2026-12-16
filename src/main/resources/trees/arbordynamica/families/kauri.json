@@ -1,0 +1,8 @@
+{
+  "common_species": "arbordynamica:kauri",
+  "common_leaves": "arbordynamica:kauri",
+  "primitive_log": "afc:wood/log/kauri",
+  "primitive_stripped_log": "afc:wood/stripped_log/araucaria",
+  "max_branch_radius": 24,
+  "conifer_variants": true
+}

@@ -1,0 +1,45 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": -5.8,
+        "max_temperature": 6.8,
+        "min_groundwater": 160,
+        "max_groundwater": 400,
+        "min_rain_variance": 0.25,
+        "max_rain_variance": 1,
+        "rain_variance_absolute": false,
+        "min_elevation": 95,
+        "max_elevation": 180
+      },
+      "groundcover": [
+        {
+          "block": "tfc:wood/twig/pine"
+        },
+        {
+          "block": "tfc:groundcover/pinecone"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/huangshan_pine"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:podzol_disc",
+      "fallen_log": "tfc:wood/log/pine",
+      "fallen_leaves": "afc:wood/fallen_leaves/huangshan_pine",
+      "bush_log": {
+        "Name": "tfc:wood/wood/pine",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/huangshan_pine"
+    },
+    "species": "arbordynamica:huangshan_pine",
+    "dead_species": "arbordynamica:huangshan_pine_dead",
+    "undergrowth_species": "arbordynamica:huangshan_pine_undergrowth"
+  }
+}

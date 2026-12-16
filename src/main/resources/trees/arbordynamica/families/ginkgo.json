@@ -1,0 +1,6 @@
+{
+  "common_species": "arbordynamica:ginkgo",
+  "common_leaves": "arbordynamica:ginkgo",
+  "primitive_log": "afc:wood/log/ginkgo",
+  "primitive_stripped_log": "afc:wood/stripped_log/ginkgo"
+}

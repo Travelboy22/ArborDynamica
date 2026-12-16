@@ -1,0 +1,8 @@
+{
+  "common_species": "arbordynamica:columnar_araucaria",
+  "common_leaves": "arbordynamica:columnar_araucaria",
+  "primitive_log": "afc:wood/log/araucaria",
+  "primitive_stripped_log": "afc:wood/stripped_log/araucaria",
+  "max_branch_radius": 24,
+  "conifer_variants": true
+}

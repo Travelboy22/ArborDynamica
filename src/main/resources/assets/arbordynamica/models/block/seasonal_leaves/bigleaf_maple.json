@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": false,
+  "flower_offset": 0.0,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/bigleaf_maple"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/bigleaf_maple"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/bigleaf_maple"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/bigleaf_maple"
+  }
+}

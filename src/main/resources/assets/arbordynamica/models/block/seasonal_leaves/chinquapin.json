@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": false,
+  "flower_offset": 0.12,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/chinquapin"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/chinquapin"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/chinquapin"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/chinquapin"
+  }
+}

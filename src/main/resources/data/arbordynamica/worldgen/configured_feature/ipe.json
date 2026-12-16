@@ -1,0 +1,42 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": 17.6,
+        "max_temperature": 26.6,
+        "min_groundwater": 330,
+        "max_groundwater": 500,
+        "min_rain_variance": 0.3,
+        "max_rain_variance": 1,
+        "rain_variance_absolute": true,
+        "min_elevation": 60,
+        "max_elevation": 160
+      },
+      "groundcover": [
+        {
+          "block": "afc:wood/twig/ipe"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/ipe"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:duff_disc",
+      "fallen_log": "afc:wood/log/ipe",
+      "fallen_leaves": "afc:wood/fallen_leaves/ipe",
+      "bush_log": {
+        "Name": "afc:wood/wood/ipe",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/ipe"
+    },
+    "species": "arbordynamica:ipe",
+    "dead_species": "arbordynamica:ipe_dead",
+    "undergrowth_species": "arbordynamica:ipe_undergrowth"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": 19.4,
+        "max_temperature": 40,
+        "min_groundwater": 190,
+        "max_groundwater": 340,
+        "min_rain_variance": -0.5,
+        "max_rain_variance": 0.5,
+        "rain_variance_absolute": false,
+        "min_elevation": 60,
+        "max_elevation": 130
+      },
+      "groundcover": [
+        {
+          "block": "afc:wood/twig/teak"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/iroko_teak"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:duff_disc",
+      "fallen_log": "afc:wood/log/teak",
+      "fallen_leaves": "afc:wood/fallen_leaves/iroko_teak",
+      "bush_log": {
+        "Name": "afc:wood/wood/teak",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/iroko_teak"
+    },
+    "species": "arbordynamica:iroko_teak",
+    "dead_species": "arbordynamica:iroko_teak_dead",
+    "undergrowth_species": "arbordynamica:iroko_teak_undergrowth"
+  }
+}

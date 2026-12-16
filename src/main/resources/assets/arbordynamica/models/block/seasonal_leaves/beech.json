@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": false,
+  "flower_offset": 0.04,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/beech"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/beech"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/beech"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/beech"
+  }
+}

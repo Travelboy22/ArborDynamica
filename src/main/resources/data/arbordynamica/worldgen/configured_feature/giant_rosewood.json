@@ -1,0 +1,41 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": 17.6,
+        "max_temperature": 40,
+        "min_groundwater": 330,
+        "max_groundwater": 500,
+        "min_rain_variance": 0.35,
+        "max_rain_variance": 1,
+        "rain_variance_absolute": true,
+        "min_elevation": 60,
+        "max_elevation": 120
+      },
+      "groundcover": [
+        {
+          "block": "tfc:wood/twig/rosewood"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/giant_rosewood"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:duff_disc",
+      "fallen_log": "tfc:wood/log/rosewood",
+      "fallen_leaves": "afc:wood/fallen_leaves/giant_rosewood",
+      "bush_log": {
+        "Name": "tfc:wood/wood/rosewood",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/giant_rosewood"
+    },
+    "species": "arbordynamica:giant_rosewood",
+    "dead_species": "arbordynamica:giant_rosewood_dead"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "common_species": "arbordynamica:weeping_willow",
+  "common_leaves": "arbordynamica:weeping_willow",
+  "primitive_log": "tfc:wood/log/willow",
+  "primitive_stripped_log": "tfc:wood/stripped_log/willow"
+}

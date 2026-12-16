@@ -1,0 +1,9 @@
+{
+  "common_species": "arbordynamica:tualang",
+  "common_leaves": "arbordynamica:tualang",
+  "primitive_log": "afc:wood/log/tualang",
+  "primitive_stripped_log": "afc:wood/stripped_log/tualang",
+  "max_branch_radius": 24,
+  "generate_surface_root": true,
+  "max_signal_depth": 64
+}

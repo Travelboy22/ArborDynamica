@@ -1,0 +1,42 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": -14.8,
+        "max_temperature": 1.4,
+        "min_groundwater": 190,
+        "max_groundwater": 460,
+        "min_rain_variance": -0.55,
+        "max_rain_variance": 0.55,
+        "rain_variance_absolute": false,
+        "min_elevation": 60,
+        "max_elevation": 85
+      },
+      "groundcover": [
+        {
+          "block": "tfc:wood/twig/spruce"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/black_spruce"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:podzol_disc",
+      "fallen_log": "tfc:wood/log/spruce",
+      "fallen_leaves": "afc:wood/fallen_leaves/black_spruce",
+      "bush_log": {
+        "Name": "tfc:wood/wood/spruce",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/black_spruce"
+    },
+    "species": "arbordynamica:black_spruce",
+    "dead_species": "arbordynamica:black_spruce_dead",
+    "undergrowth_species": "arbordynamica:black_spruce_undergrowth"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": 23.0,
+        "max_temperature": 40,
+        "min_groundwater": 135,
+        "max_groundwater": 280,
+        "min_rain_variance": -0.5,
+        "max_rain_variance": 0.5,
+        "rain_variance_absolute": false,
+        "min_elevation": 60,
+        "max_elevation": 120
+      },
+      "groundcover": [
+        {
+          "block": "afc:wood/twig/ironwood"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/lebombo_ironwood"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:duff_disc",
+      "fallen_log": "afc:wood/log/ironwood",
+      "fallen_leaves": "afc:wood/fallen_leaves/lebombo_ironwood",
+      "bush_log": {
+        "Name": "afc:wood/wood/ironwood",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/lebombo_ironwood"
+    },
+    "species": "arbordynamica:lebombo_ironwood",
+    "dead_species": "arbordynamica:lebombo_ironwood_dead",
+    "undergrowth_species": "arbordynamica:lebombo_ironwood_undergrowth"
+  }
+}

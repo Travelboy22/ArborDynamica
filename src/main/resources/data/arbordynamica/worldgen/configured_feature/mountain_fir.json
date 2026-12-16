@@ -1,0 +1,42 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": 5,
+        "max_temperature": 15.8,
+        "min_groundwater": 220,
+        "max_groundwater": 345,
+        "min_rain_variance": -0.2,
+        "max_rain_variance": 1,
+        "rain_variance_absolute": false,
+        "min_elevation": 90,
+        "max_elevation": 170
+      },
+      "groundcover": [
+        {
+          "block": "tfc:wood/twig/douglas_fir"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/mountain_fir"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:podzol_disc",
+      "fallen_log": "tfc:wood/log/douglas_fir",
+      "fallen_leaves": "afc:wood/fallen_leaves/mountain_fir",
+      "bush_log": {
+        "Name": "tfc:wood/wood/douglas_fir",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/mountain_fir"
+    },
+    "species": "arbordynamica:mountain_fir",
+    "dead_species": "arbordynamica:mountain_fir_dead",
+    "undergrowth_species": "arbordynamica:mountain_fir_undergrowth"
+  }
+}

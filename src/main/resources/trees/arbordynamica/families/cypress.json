@@ -1,0 +1,8 @@
+{
+  "common_species": "arbordynamica:cypress",
+  "common_leaves": "arbordynamica:cypress",
+  "primitive_log": "afc:wood/log/cypress",
+  "primitive_stripped_log": "afc:wood/stripped_log/cypress",
+  "max_branch_radius": 24,
+  "conifer_variants": true
+}

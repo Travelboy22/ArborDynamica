@@ -1,0 +1,42 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": -5.8,
+        "max_temperature": 8.6,
+        "min_groundwater": 210,
+        "max_groundwater": 380,
+        "min_rain_variance": -0.3,
+        "max_rain_variance": 0.45,
+        "rain_variance_absolute": false,
+        "min_elevation": 60,
+        "max_elevation": 85
+      },
+      "groundcover": [
+        {
+          "block": "tfc:wood/twig/oak"
+        },
+        {
+          "block": "tfc:wood/fallen_leaves/oak"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:alfisol_disc",
+      "fallen_log": "tfc:wood/log/oak",
+      "fallen_leaves": "tfc:wood/fallen_leaves/oak",
+      "bush_log": {
+        "Name": "tfc:wood/wood/oak",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "tfc:wood/leaves/oak"
+    },
+    "species": "dttfc:oak",
+    "dead_species": "dttfc:oak_dead",
+    "undergrowth_species": "dttfc:oak_undergrowth"
+  }
+}

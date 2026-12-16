@@ -1,0 +1,6 @@
+{
+  "common_species": "arbordynamica:live_oak",
+  "common_leaves": "arbordynamica:live_oak",
+  "primitive_log": "tfc:wood/log/oak",
+  "primitive_stripped_log": "tfc:wood/stripped_log/oak"
+}

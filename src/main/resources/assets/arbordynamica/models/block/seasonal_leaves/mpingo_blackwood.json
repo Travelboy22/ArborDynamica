@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": false,
+  "flower_offset": 0.03,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/mpingo_blackwood"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/mpingo_blackwood"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/mpingo_blackwood"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/mpingo_blackwood"
+  }
+}

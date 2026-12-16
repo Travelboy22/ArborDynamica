@@ -1,0 +1,6 @@
+{
+  "common_species": "arbordynamica:scrub_hickory",
+  "common_leaves": "arbordynamica:scrub_hickory",
+  "primitive_log": "tfc:wood/log/hickory",
+  "primitive_stripped_log": "tfc:wood/stripped_log/hickory"
+}

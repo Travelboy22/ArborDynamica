@@ -1,0 +1,74 @@
+# Third-party material
+
+Arbor Dynamica's own code and data are MIT, Copyright (c) 2026 Travelboy22 (see LICENSE). It also contains the
+following material from other MIT-licensed projects.
+
+## Dynamic Trees TFC (Gaelmare and EERussianguy)
+https://github.com/Gaelmare/dynamictreestfc
+
+- The JoCodes (tree shapes for world generation) in `trees/arbordynamica/jo_codes`, copied from the TFC tree each
+  AFC tree is modelled on.
+- Growth, leaves and family settings in `trees/arbordynamica`, taken from those same TFC trees.
+- The forest entries of TFC's own trees in `data/dttfc/worldgen/configured_feature` (only their climate is changed,
+  to ArborFirmaCraft's values).
+- The palm crown models and the palm frond texture used for the Jaggery Palm.
+- Seed textures recoloured from its seeds: araucaria, columnar araucaria, parana, kauri, huangshan pine, dawn
+  redwood, hardy chestnut, chinquapin, beech, rauli beech, black beech, ginkgo and mahoe.
+
+```
+MIT License
+
+Copyright (c) 2020 Gaelmare
+
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Dynamic Trees AFC (Dyno, TDino48)
+https://github.com/Tdino48/dynamictreesafc
+
+- The seed textures of the other AFC trees, renamed where AFC renamed the tree (blue gum to eucalyptus, king
+  ironwood to ironwood, rusty fig to fig, slender cypress to cypress, true teak to teak). The juniper seed is its
+  redcedar seed, darkened.
+- Its 1.20.1 add-on was also used as a reference for which trees take conifer shapes. No code from it is used.
+
+```
+MIT License
+
+Copyright (c) 2026 Dyno (TDino48)
+
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

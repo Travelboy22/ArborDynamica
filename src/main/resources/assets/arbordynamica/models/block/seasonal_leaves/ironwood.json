@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": false,
+  "flower_offset": 0.07,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/ironwood"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/ironwood"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/ironwood"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/ironwood"
+  }
+}

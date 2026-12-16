@@ -1,0 +1,33 @@
+{
+  "type": "dynamictrees:branches",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "afc:wood/log/rubber_fig",
+          "functions": [
+            {
+              "function": "dynamictrees:multiply_logs_count"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:stick",
+          "functions": [
+            {
+              "function": "dynamictrees:multiply_sticks_count"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

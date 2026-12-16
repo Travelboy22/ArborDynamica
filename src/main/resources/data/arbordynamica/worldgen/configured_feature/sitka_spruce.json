@@ -1,0 +1,42 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": -0.4,
+        "max_temperature": 10.4,
+        "min_groundwater": 285,
+        "max_groundwater": 465,
+        "min_rain_variance": -1,
+        "max_rain_variance": -0.45,
+        "rain_variance_absolute": false,
+        "min_elevation": 60,
+        "max_elevation": 90
+      },
+      "groundcover": [
+        {
+          "block": "tfc:wood/twig/spruce"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/sitka_spruce"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:podzol_disc",
+      "fallen_log": "tfc:wood/log/spruce",
+      "fallen_leaves": "afc:wood/fallen_leaves/sitka_spruce",
+      "bush_log": {
+        "Name": "tfc:wood/wood/spruce",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/sitka_spruce"
+    },
+    "species": "arbordynamica:sitka_spruce",
+    "dead_species": "arbordynamica:sitka_spruce_dead",
+    "undergrowth_species": "arbordynamica:sitka_spruce_undergrowth"
+  }
+}

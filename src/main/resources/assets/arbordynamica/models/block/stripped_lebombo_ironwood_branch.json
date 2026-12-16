@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "afc:block/wood/stripped_log/ironwood",
+    "rings": "afc:block/wood/stripped_log_top/ironwood"
+  }
+}

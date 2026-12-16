@@ -1,0 +1,42 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": 10.4,
+        "max_temperature": 15.8,
+        "min_groundwater": 130,
+        "max_groundwater": 260,
+        "min_rain_variance": -1,
+        "max_rain_variance": -0.3,
+        "rain_variance_absolute": false,
+        "min_elevation": 85,
+        "max_elevation": 170
+      },
+      "groundcover": [
+        {
+          "block": "tfc:wood/twig/white_cedar"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/atlas_cedar"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:podzol_disc",
+      "fallen_log": "tfc:wood/log/white_cedar",
+      "fallen_leaves": "afc:wood/fallen_leaves/atlas_cedar",
+      "bush_log": {
+        "Name": "tfc:wood/wood/white_cedar",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/atlas_cedar"
+    },
+    "species": "arbordynamica:atlas_cedar",
+    "dead_species": "arbordynamica:atlas_cedar_dead",
+    "undergrowth_species": "arbordynamica:atlas_cedar_undergrowth"
+  }
+}

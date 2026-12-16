@@ -1,0 +1,74 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = "${mod_version}+${minecraft_version}"
+group = 'dev.travelboy.arbordynamica'
+base.archivesName = mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    // Dev-only tools (run in the dev client); never part of the mod jar.
+    devtools {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // The three mods this one bridges, used as they are.
+    implementation "maven.modrinth:terrafirmacraft:${tfc_version}"
+    implementation "maven.modrinth:patchouli:${patchouli_version}"
+    implementation "maven.modrinth:arborfirmacraft-afc:${afc_version}"
+    implementation "maven.modrinth:dynamictrees:${dt_version}"
+    implementation "maven.modrinth:dynamictreestfc:${dttfc_version}"
+}
+
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo sourceSets.devtools
+
+    runs {
+        client {
+            client()
+            sourceSet = sourceSets.devtools
+        }
+        server {
+            server()
+            sourceSet = sourceSets.devtools
+            programArgument '--nogui'
+            gameDirectory = project.file('run-server')
+        }
+        configureEach { logLevel = org.slf4j.event.Level.INFO }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.devtools
+        }
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    def props = [mod_version: mod_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Ship the licence and the notices for the MIT material from Dynamic Trees TFC and Dynamic Trees AFC.
+tasks.named('jar', Jar).configure {
+    from('LICENSE') { rename { 'LICENSE_arbordynamica' } }
+    from('THIRD_PARTY_NOTICES.md')
+}

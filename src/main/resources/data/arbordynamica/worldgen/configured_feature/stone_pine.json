@@ -1,0 +1,45 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": 6.8,
+        "max_temperature": 23.0,
+        "min_groundwater": 140,
+        "max_groundwater": 290,
+        "min_rain_variance": -1,
+        "max_rain_variance": -0.4,
+        "rain_variance_absolute": false,
+        "min_elevation": 60,
+        "max_elevation": 170
+      },
+      "groundcover": [
+        {
+          "block": "tfc:wood/twig/pine"
+        },
+        {
+          "block": "tfc:groundcover/pinecone"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/stone_pine"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:podzol_disc",
+      "fallen_log": "tfc:wood/log/pine",
+      "fallen_leaves": "afc:wood/fallen_leaves/stone_pine",
+      "bush_log": {
+        "Name": "tfc:wood/wood/pine",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/stone_pine"
+    },
+    "species": "arbordynamica:stone_pine",
+    "dead_species": "arbordynamica:stone_pine_dead",
+    "undergrowth_species": "arbordynamica:stone_pine_undergrowth"
+  }
+}

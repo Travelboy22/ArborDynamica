@@ -1,0 +1,6 @@
+{
+  "common_species": "arbordynamica:bald_cypress",
+  "common_leaves": "arbordynamica:bald_cypress",
+  "primitive_log": "afc:wood/log/cypress",
+  "primitive_stripped_log": "afc:wood/stripped_log/cypress"
+}

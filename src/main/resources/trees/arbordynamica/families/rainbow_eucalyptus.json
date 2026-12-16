@@ -1,0 +1,7 @@
+{
+  "common_species": "arbordynamica:rainbow_eucalyptus",
+  "common_leaves": "arbordynamica:rainbow_eucalyptus",
+  "primitive_log": "afc:wood/log/rainbow_eucalyptus",
+  "primitive_stripped_log": "afc:wood/stripped_log/eucalyptus",
+  "conifer_variants": true
+}

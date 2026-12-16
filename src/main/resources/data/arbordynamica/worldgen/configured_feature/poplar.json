@@ -1,0 +1,42 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": -13,
+        "max_temperature": -0.4,
+        "min_groundwater": 170,
+        "max_groundwater": 360,
+        "min_rain_variance": -0.2,
+        "max_rain_variance": 0.7,
+        "rain_variance_absolute": false,
+        "min_elevation": 60,
+        "max_elevation": 120
+      },
+      "groundcover": [
+        {
+          "block": "afc:wood/twig/poplar"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/poplar"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:alfisol_disc",
+      "fallen_log": "afc:wood/log/poplar",
+      "fallen_leaves": "afc:wood/fallen_leaves/poplar",
+      "bush_log": {
+        "Name": "afc:wood/wood/poplar",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/poplar"
+    },
+    "species": "arbordynamica:poplar",
+    "dead_species": "arbordynamica:poplar_dead",
+    "undergrowth_species": "arbordynamica:poplar_undergrowth"
+  }
+}

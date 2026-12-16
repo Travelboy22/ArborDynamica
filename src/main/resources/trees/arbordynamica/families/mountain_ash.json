@@ -1,0 +1,7 @@
+{
+  "common_species": "arbordynamica:mountain_ash",
+  "common_leaves": "arbordynamica:mountain_ash",
+  "primitive_log": "afc:wood/log/eucalyptus",
+  "primitive_stripped_log": "afc:wood/stripped_log/eucalyptus",
+  "conifer_variants": true
+}

@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": false,
+  "flower_offset": 0.14,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/hevea"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/hevea"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/hevea"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/hevea"
+  }
+}

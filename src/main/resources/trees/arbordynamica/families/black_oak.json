@@ -1,0 +1,6 @@
+{
+  "common_species": "arbordynamica:black_oak",
+  "common_leaves": "arbordynamica:black_oak",
+  "primitive_log": "afc:wood/log/black_oak",
+  "primitive_stripped_log": "tfc:wood/stripped_log/oak"
+}

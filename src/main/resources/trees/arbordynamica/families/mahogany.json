@@ -1,0 +1,9 @@
+{
+  "common_species": "arbordynamica:mahogany",
+  "common_leaves": "arbordynamica:mahogany",
+  "primitive_log": "afc:wood/log/mahogany",
+  "primitive_stripped_log": "afc:wood/stripped_log/mahogany",
+  "max_branch_radius": 24,
+  "generate_surface_root": true,
+  "max_signal_depth": 64
+}

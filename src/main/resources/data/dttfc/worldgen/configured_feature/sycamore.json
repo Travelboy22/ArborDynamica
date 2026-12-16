@@ -1,0 +1,34 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": -4,
+        "max_temperature": 14.0,
+        "min_groundwater": 330,
+        "max_groundwater": 500,
+        "min_rain_variance": -0.5,
+        "max_rain_variance": 0.4,
+        "rain_variance_absolute": false,
+        "min_elevation": 60,
+        "max_elevation": 75
+      },
+      "groundcover": [
+        {
+          "block": "tfc:wood/twig/sycamore"
+        },
+        {
+          "block": "tfc:wood/fallen_leaves/sycamore"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:alfisol_disc",
+      "fallen_log": "tfc:wood/log/sycamore",
+      "fallen_leaves": "tfc:wood/fallen_leaves/sycamore",
+      "old_growth_tree": "dttfc:noop"
+    },
+    "species": "dttfc:sycamore",
+    "dead_species": "dttfc:sycamore_dead"
+  }
+}

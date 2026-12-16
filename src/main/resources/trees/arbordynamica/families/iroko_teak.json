@@ -1,0 +1,9 @@
+{
+  "common_species": "arbordynamica:iroko_teak",
+  "common_leaves": "arbordynamica:iroko_teak",
+  "primitive_log": "afc:wood/log/teak",
+  "primitive_stripped_log": "afc:wood/stripped_log/teak",
+  "max_branch_radius": 24,
+  "generate_surface_root": true,
+  "max_signal_depth": 64
+}

@@ -1,0 +1,42 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": 17.6,
+        "max_temperature": 26.6,
+        "min_groundwater": 325,
+        "max_groundwater": 500,
+        "min_rain_variance": -0.6,
+        "max_rain_variance": 0.6,
+        "rain_variance_absolute": false,
+        "min_elevation": 70,
+        "max_elevation": 150
+      },
+      "groundcover": [
+        {
+          "block": "tfc:wood/twig/acacia"
+        },
+        {
+          "block": "afc:wood/fallen_leaves/acacia_koa"
+        }
+      ],
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "soil_disc": "tfc:duff_disc",
+      "fallen_log": "tfc:wood/log/acacia",
+      "fallen_leaves": "afc:wood/fallen_leaves/acacia_koa",
+      "bush_log": {
+        "Name": "tfc:wood/wood/acacia",
+        "Properties": {
+          "branch_direction": "down",
+          "axis": "y"
+        }
+      },
+      "bush_leaves": "afc:wood/leaves/acacia_koa"
+    },
+    "species": "arbordynamica:acacia_koa",
+    "dead_species": "arbordynamica:acacia_koa_dead",
+    "undergrowth_species": "arbordynamica:acacia_koa_undergrowth"
+  }
+}

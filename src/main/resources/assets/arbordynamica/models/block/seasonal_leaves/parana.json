@@ -1,0 +1,17 @@
+{
+  "loader": "arbordynamica:seasonal_leaves",
+  "conifer": true,
+  "flower_offset": 0.25,
+  "dense_leaves": {
+    "parent": "afc:block/wood/leaves/dense_leaves/parana"
+  },
+  "sparse_leaves": {
+    "parent": "afc:block/wood/leaves/sparse_leaves/parana"
+  },
+  "bare": {
+    "parent": "afc:block/wood/leaves/bare/parana"
+  },
+  "blooming": {
+    "parent": "afc:block/wood/leaves/blooming/parana"
+  }
+}

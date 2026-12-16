@@ -1,0 +1,7 @@
+{
+  "loader": "dynamictrees:branch",
+  "textures": {
+    "bark": "afc:block/wood/stripped_log/ginkgo",
+    "rings": "afc:block/wood/stripped_log_top/ginkgo"
+  }
+}
