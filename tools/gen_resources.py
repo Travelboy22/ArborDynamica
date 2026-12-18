@@ -60,7 +60,7 @@ TEMPLATE = {
     "teak": "sycamore",
     "cypress": "spruce",
     "weeping_cypress": "willow",
-    "redcedar": "white_cedar",
+    "redcedar": "sequoia",  # AFC marks it a conifer
     "bald_cypress": "douglas_fir",
     "fig": "oak",
     "rubber_fig": "chestnut",
@@ -85,6 +85,39 @@ TEMPLATE = {
     "black_beech": "hickory",
     "chinquapin": "chestnut",
     "juniper": "white_cedar",
+}
+
+# AFC trees much taller than the TFC tree they borrow from (AFC's own tree structures, median height vs the
+# template's JoCodes). They get their own JoCodes, grown in a dev world to this height range with
+# `/arbordev makecodes` (tools/jocodes/<tree>.txt), and enough signal energy to grow that tall.
+GIANTS = {
+    "coast_redwood": (18, 20),
+    "redcedar": (18, 20),
+    "teak": (17, 23),
+    "ipe": (16, 23),
+    "ironwood": (17, 21),
+    "columnar_araucaria": (14, 21),
+    "eucalyptus": (12, 17),
+    "ginkgo": (13, 16),
+    "kauri": (13, 16),
+    "rauli_beech": (13, 16),
+    "acacia_koa": (12, 16),
+}
+
+# Growth settings for giants whose template branches out too early to reach AFC's height (tuned by growing them
+# with /arbordev makecodes): more upward growth and a higher first branch.
+GIANT_TUNING = {
+    "teak": {"up_probability": 4, "lowest_branch_height": 5},
+    "ipe": {"up_probability": 4, "lowest_branch_height": 5},
+    "ironwood": {"up_probability": 4, "lowest_branch_height": 5},
+    "ginkgo": {"up_probability": 3, "lowest_branch_height": 4},
+    "rauli_beech": {"up_probability": 3, "lowest_branch_height": 4},
+    "acacia_koa": {"up_probability": 2, "lowest_branch_height": 5},
+    # conifer giants: weaker side branches keep them narrow (as Dynamic Trees' own mega spruce does)
+    "coast_redwood": {"growth_logic_kit": {"name": "conifer", "properties": {"energy_divisor": 5}}},
+    "redcedar": {"growth_logic_kit": {"name": "conifer", "properties": {"energy_divisor": 5}}},
+    "columnar_araucaria": {"growth_logic_kit": {"name": "conifer", "properties": {"energy_divisor": 5}}},
+    "kauri": {"growth_logic_kit": {"name": "conifer", "properties": {"energy_divisor": 5}}},
 }
 
 # hevea has JoCodes in Dynamic Trees TFC but no species there: these are its growth settings (oak-like).
@@ -258,6 +291,10 @@ def main():
         if palm:
             species["leaves_properties"] = f"{MOD}:{name}"
         species.update(sp)
+        if name in GIANTS:
+            # A DT tree tops out at roughly two thirds of its signal energy (measured with /arbordev makecodes).
+            species["signal_energy"] = max(species.get("signal_energy", 16), round(GIANTS[name][1] * 1.5))
+            species.update(GIANT_TUNING.get(name, {}))
         write_json(f"trees/{MOD}/species/{name}.json", species)
         if palm:
             dead = {**species, "type": "dttfc:dead_palm"}
@@ -265,8 +302,14 @@ def main():
         else:
             dead = {"type": "dttfc:dead", "family": f"{MOD}:{name}", "can_bone_meal_tree": False}
         write_json(f"trees/{MOD}/species/{name}_dead.json", dead)
-        copy_file(f"{dt}/jo_codes/{tpl}.txt", f"trees/{MOD}/jo_codes/{name}.txt")
-        copy_file(f"{dt}/jo_codes/{tpl}.txt", f"trees/{MOD}/jo_codes/{name}_dead.txt")
+        own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "jocodes", name + ".txt")
+        if name in GIANTS and os.path.exists(own):
+            text = giant_jo_codes(own, f"{dt}/jo_codes/{tpl}.txt")
+            write_text(f"trees/{MOD}/jo_codes/{name}.txt", text)
+            write_text(f"trees/{MOD}/jo_codes/{name}_dead.txt", text)
+        else:
+            copy_file(f"{dt}/jo_codes/{tpl}.txt", f"trees/{MOD}/jo_codes/{name}.txt")
+            copy_file(f"{dt}/jo_codes/{tpl}.txt", f"trees/{MOD}/jo_codes/{name}_dead.txt")
 
         ug_tpl = UNDERGROWTH_LIKE.get(tpl, tpl)
         has_ug = os.path.exists(f"{dt}/species/{ug_tpl}_undergrowth.json")
@@ -453,6 +496,55 @@ def modern_tool_predicate(pred):
             {"enchantments": e["enchantment"], **({"levels": e["levels"]} if "levels" in e else {})}
             for e in pred["enchantments"]]
     return out
+
+
+def jo_height(code):
+    """Height of the branches a JoCode places (decoded the way Dynamic Trees' JoCode does)."""
+    b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+    ins = []
+    for ch in code:
+        v = b64.index(ch)
+        ins += [v & 7, (v >> 3) & 7]
+    top, stack, y, i = 0, [], 0, 0
+    while i < len(ins):
+        c = ins[i]
+        if c == 6:
+            stack.append(y)
+        elif c == 7:
+            if not stack:
+                break
+            y = stack.pop()
+        else:
+            y += 1 if c == 1 else -1 if c == 0 else 0
+            top = max(top, y)
+        i += 1
+    return top
+
+
+def giant_jo_codes(own_path, template_path, minimum=4):
+    """A giant's own grown JoCodes ("extent:code", extent = how far its branches reach sideways) filed under every
+    world-gen radius 2..8 they fit in. A radius with fewer than `minimum` of them is topped up with the template's
+    codes for that radius, so narrow gaps still get (smaller) trees."""
+    own = []
+    with open(own_path, encoding="utf-8") as f:
+        for line in f:
+            if ":" in line:
+                ext, code = line.strip().split(":", 1)
+                if jo_height(code) >= 8:  # skip trees that died young in the grower
+                    own.append((int(ext), code))
+    template = {}
+    with open(template_path, encoding="utf-8") as f:
+        for line in f:
+            if ":" in line:
+                r, code = line.strip().split(":", 1)
+                template.setdefault(int(r.lstrip("*")), []).append(code)
+    lines = []
+    for r in range(2, 9):
+        fit = [code for ext, code in own if ext <= r]
+        if len(fit) < minimum:
+            fit += template.get(r, [])[: minimum - len(fit)]
+        lines += [f"{r}:{code}" for code in fit]
+    return "\n".join(lines) + "\n"
 
 
 def afc_leaf_variants(name):

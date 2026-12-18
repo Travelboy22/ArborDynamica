@@ -9,3 +9,5 @@ First release, for NeoForge 1.21.1.
 - TFC's own trees use AFC's climates under Dynamic Trees TFC too, as AFC intends.
 - Leaves need shears (or Silk Touch) to drop as leaves blocks, for AFC's trees and, as a fix carried for Dynamic
   Trees TFC 3.0.1, for TFC's trees too. By hand they drop only seeds and sticks.
+- AFC's giants (Coast Redwood, Redcedar, Teak, Ipe, Ironwood, Columnar Araucaria, Eucalyptus, Ginkgo, Kauri, Rauli
+  Beech, Acacia Koa) generate big with their own shapes and grow taller.

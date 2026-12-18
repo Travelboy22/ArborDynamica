@@ -1,3 +1,5 @@
 {
-  "primitive_leaves": "afc:wood/leaves/redcedar"
+  "primitive_leaves": "afc:wood/leaves/redcedar",
+  "cell_kit": "dynamictrees:conifer",
+  "smother": 3
 }

@@ -1,4 +1,7 @@
 {
   "family": "arbordynamica:ginkgo",
-  "can_bone_meal_tree": false
+  "can_bone_meal_tree": false,
+  "signal_energy": 24,
+  "up_probability": 3,
+  "lowest_branch_height": 4
 }

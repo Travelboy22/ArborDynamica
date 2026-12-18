@@ -15,7 +15,8 @@ log's own 16x16 end texture, and they ship under the log's own namespace:
 https://github.com/Gaelmare/dynamictreestfc
 
 - The JoCodes (tree shapes for world generation) in `trees/arbordynamica/jo_codes`, copied from the TFC tree each
-  AFC tree is modelled on.
+  AFC tree is modelled on. The eleven giants use their own grown shapes (`tools/jocodes`, Arbor Dynamica's own),
+  topped up with the TFC tree's codes where too few of them fit a radius.
 - Growth, leaves and family settings in `trees/arbordynamica`, taken from those same TFC trees.
 - The forest entries of TFC's own trees in `data/dttfc/worldgen/configured_feature` (only their climate is changed,
   to ArborFirmaCraft's values).

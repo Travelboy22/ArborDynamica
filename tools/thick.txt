@@ -2,6 +2,7 @@ afc:block/wood/log_top/araucaria
 afc:block/wood/log_top/cypress
 afc:block/wood/log_top/kauri
 afc:block/wood/log_top/mahogany
+afc:block/wood/log_top/redcedar
 afc:block/wood/log_top/teak
 afc:block/wood/log_top/tualang
 afc:block/wood/stripped_log_top/araucaria

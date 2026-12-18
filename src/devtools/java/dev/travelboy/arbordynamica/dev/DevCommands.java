@@ -54,6 +54,15 @@ public final class DevCommands {
             .then(Commands.literal("breakleaves")
                 .then(Commands.argument("count", IntegerArgumentType.integer(1, 200))
                     .executes(c -> breakLeaves(c.getSource(), IntegerArgumentType.getInteger(c, "count")))))
+            .then(Commands.literal("makecodes")
+                .then(Commands.argument("species", net.minecraft.commands.arguments.ResourceLocationArgument.id())
+                    .then(Commands.argument("minHeight", IntegerArgumentType.integer(4, 40))
+                        .then(Commands.argument("maxHeight", IntegerArgumentType.integer(4, 40))
+                            .then(Commands.argument("perRadius", IntegerArgumentType.integer(1, 32))
+                                .executes(c -> makeCodes(c.getSource(),
+                                    net.minecraft.commands.arguments.ResourceLocationArgument.getId(c, "species"),
+                                    IntegerArgumentType.getInteger(c, "minHeight"), IntegerArgumentType.getInteger(c, "maxHeight"),
+                                    IntegerArgumentType.getInteger(c, "perRadius"))))))))
             .then(Commands.literal("check").executes(c -> check(c.getSource())))
             .then(Commands.literal("scan")
                 .then(Commands.argument("step", IntegerArgumentType.integer(64))
@@ -182,6 +191,80 @@ public final class DevCommands {
         }
         say(src, "broke " + broken + " leaves with " + player.getMainHandItem() + ": " + kinds);
         return 1;
+    }
+
+    /**
+     * Grows the species from a sapling in open air, count times, each until it reaches a random height between
+     * minHeight and maxHeight, and writes "extent:code" lines (extent = how far its branches reach sideways) to
+     * run/arbordev-jocodes/<species path>.txt. tools/gen_resources.py files each code under every radius it fits.
+     */
+    private static int makeCodes(CommandSourceStack src, net.minecraft.resources.ResourceLocation id, int minH, int maxH, int count) {
+        ServerLevel level = src.getLevel();
+        Species species = Species.REGISTRY.get(id);
+        if (!species.isValid()) { say(src, "no species " + id); return 0; }
+        BlockPos base = BlockPos.containing(src.getPosition());
+        StringBuilder out = new StringBuilder();
+        net.minecraft.util.RandomSource rand = net.minecraft.util.RandomSource.create(id.hashCode());
+        int made = 0, short_ = 0, box = 12;
+        StringBuilder heights = new StringBuilder();
+        for (int k = 0; k < count; k++) {
+            // a fresh plot per tree, on a grid around the command position
+            BlockPos c = base.offset((k % 4) * 28, 0, (k / 4) * 28);
+            for (BlockPos p : BlockPos.betweenClosed(c.offset(-box, -1, -box), c.offset(box, 50, box))) {
+                int dy = p.getY() - c.getY();
+                level.setBlock(p, dy == -1 ? Blocks.DIRT.defaultBlockState() : dy == 0 ? Blocks.GRASS_BLOCK.defaultBlockState()
+                    : Blocks.AIR.defaultBlockState(), 2 | 16);
+            }
+            BlockPos sapling = c.above();
+            species.getSapling().ifPresent(b -> level.setBlock(sapling, b.defaultBlockState(), 2 | 16));
+            if (!species.transitionToTree(level, sapling)) { say(src, "transition failed " + id); return 0; }
+            int target = minH + rand.nextInt(maxH - minH + 1);
+            int[] hx = measure(level, c, box);
+            String code = "";
+            int[] kept = hx;
+            int lastGain = 0, lastH = 0;
+            for (int pulse = 0; pulse < 6000 && hx[0] < target && pulse - lastGain < 1500; pulse++) {
+                if (pulse % 10 == 0 && level.getBlockState(c).getBlock() instanceof SoilBlock soil) soil.setFertility(level, c, 15);
+                com.dtteam.dynamictrees.tree.TreeHelper.growPulse(level, c);
+                if (pulse % 3 == 0) hx = measure(level, c, box);
+                if (!(level.getBlockState(c).getBlock() instanceof SoilBlock)) break;
+                if (hx[0] > lastH) { lastH = hx[0]; lastGain = pulse; }
+                if (pulse % 50 == 49) {
+                    String now = new com.dtteam.dynamictrees.worldgen.JoCode(level, c).toString();
+                    if (!now.isEmpty()) { code = now; kept = hx; }
+                }
+            }
+            if (level.getBlockState(c).getBlock() instanceof SoilBlock) {
+                String now = new com.dtteam.dynamictrees.worldgen.JoCode(level, c).toString();
+                if (!now.isEmpty()) { code = now; kept = measure(level, c, box); }
+            }
+            hx = kept;
+            if (code.isEmpty()) continue;
+            if (hx[0] < minH) short_++;
+            out.append(hx[1]).append(':').append(code).append('\n');
+            heights.append(hx[0]).append('/').append(hx[1]).append(' ');
+            made++;
+        }
+        try {
+            java.nio.file.Path dir = net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("arbordev-jocodes");
+            java.nio.file.Files.createDirectories(dir);
+            java.nio.file.Files.writeString(dir.resolve(id.getPath() + ".txt"), out.toString());
+        } catch (java.io.IOException e) { say(src, "write failed: " + e); return 0; }
+        LOG.info("[arbordev] height/extent {}: {}", id, heights);
+        say(src, "makecodes " + id + ": " + made + " codes, " + short_ + " below " + minH);
+        return 1;
+    }
+
+    /** {height, sideways extent} of the branches above root. */
+    private static int[] measure(ServerLevel level, BlockPos root, int box) {
+        int top = 0, ext = 0;
+        for (BlockPos p : BlockPos.betweenClosed(root.offset(-box, 1, -box), root.offset(box, 50, box))) {
+            if (level.getBlockState(p).getBlock() instanceof com.dtteam.dynamictrees.block.branch.BranchBlock) {
+                top = Math.max(top, p.getY() - root.getY());
+                ext = Math.max(ext, Math.max(Math.abs(p.getX() - root.getX()), Math.abs(p.getZ() - root.getZ())));
+            }
+        }
+        return new int[]{top, ext};
     }
 
     private static int spot(CommandSourceStack src, int x, int z, int radius) {

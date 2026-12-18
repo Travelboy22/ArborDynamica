@@ -1,4 +1,7 @@
 {
   "family": "arbordynamica:ipe",
-  "can_bone_meal_tree": false
+  "can_bone_meal_tree": false,
+  "signal_energy": 34,
+  "up_probability": 4,
+  "lowest_branch_height": 5
 }

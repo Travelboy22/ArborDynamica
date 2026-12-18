@@ -2,5 +2,7 @@
   "common_species": "arbordynamica:redcedar",
   "common_leaves": "arbordynamica:redcedar",
   "primitive_log": "afc:wood/log/redcedar",
-  "primitive_stripped_log": "afc:wood/stripped_log/cypress"
+  "primitive_stripped_log": "afc:wood/stripped_log/cypress",
+  "max_branch_radius": 24,
+  "conifer_variants": true
 }
