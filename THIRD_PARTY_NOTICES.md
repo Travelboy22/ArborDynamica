@@ -20,6 +20,7 @@ https://github.com/Gaelmare/dynamictreestfc
 - Growth, leaves and family settings in `trees/arbordynamica`, taken from those same TFC trees.
 - The forest entries of TFC's own trees in `data/dttfc/worldgen/configured_feature` (only their climate is changed,
   to ArborFirmaCraft's values).
+- Its four cactus forest entries in the same folder, with only their rainfall range renamed to groundwater.
 - Its 36 leaves loot tables in `data/dttfc/loot_table/blocks`, with only the shears and Silk Touch conditions
   rewritten for 1.21.
 - The palm crown models and the palm frond texture used for the Jaggery Palm.

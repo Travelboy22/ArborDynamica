@@ -10,6 +10,9 @@ displayName="Arbor Dynamica"
 authors="Travelboy22"
 description='''Makes ArborFirmaCraft's trees Dynamic Trees, alongside Dynamic Trees TFC. All of AFC's trees grow, generate in their AFC climates, fall when cut and drop logs, sticks and seeds. A separate bridge: AFC, Dynamic Trees and Dynamic Trees TFC are used unchanged.'''
 
+[[mixins]]
+config="arbordynamica.mixins.json"
+
 [[dependencies.arbordynamica]]
 modId="neoforge"
 type="required"

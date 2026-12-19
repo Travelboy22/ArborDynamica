@@ -1,0 +1,19 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": 5,
+        "max_temperature": 20,
+        "min_groundwater": 0,
+        "max_groundwater": 150
+      },
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "dead_chance": 0,
+      "fallen_tree_chance": 0
+    },
+    "species": "dttfc:saguaro_cactus",
+    "undergrowth_species": "dttfc:saguaro_cactus_undergrowth"
+  }
+}

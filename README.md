@@ -8,7 +8,8 @@ trees. With both installed, Dynamic Trees TFC's forests replace TFC's forest gen
 generating at all.
 
 Arbor Dynamica is a separate bridge between them. ArborFirmaCraft, Dynamic Trees and Dynamic Trees TFC are used
-exactly as their authors ship them; nothing in them is changed.
+exactly as their authors ship them; their jars are not changed. The fixes below for Dynamic Trees TFC's world
+generation are data overrides and one small mixin, applied while the game runs.
 
 ## What it does
 - All 59 of AFC's trees become Dynamic Trees, on all 21 AFC woods plus the TFC woods AFC's variants grow on
@@ -33,11 +34,25 @@ before. Dynamic Trees growth levels off there, so the tallest (Coast Redwood, Re
 a few blocks shorter than AFC's own 18 to 24 block trees. Where a forest gap is too narrow for a giant, a smaller tree
 of the TFC shape is used.
 
-## A fix for Dynamic Trees TFC
-Dynamic Trees TFC 3.0.1's leaves loot tables still use 1.20's tool conditions, which 1.21 doesn't read, so its
-leaves drop themselves when broken by hand. Arbor Dynamica overrides those 36 tables with the same entries and only
-the shears/Silk Touch conditions rewritten (`#c:tools/shear`, 1.21's enchantment predicate). They are generated from
-the Dynamic Trees TFC jar and only written while its tables still need it.
+## Fixes for Dynamic Trees TFC
+These are bugs in Dynamic Trees TFC 3.0.1. Arbor Dynamica's many extra trees made them show everywhere, so it carries
+fixes for TFC's trees as well as AFC's.
+
+- **Trees planted into each other.** When a new Dynamic Trees tree touches another of its kind, Dynamic Trees clears
+  the joined branches away. Dynamic Trees TFC's dead-forest pass runs in every forest and drops dead trees at random
+  spots, and its undergrowth bushes only look two blocks around for branches. Both kept landing in the forest's
+  living trees, which left crowns floating without trunks, bare branch pieces, empty root blocks and loose leaves.
+  A mixin now skips a dead tree where another tree's branches are within its reach, and keeps bushes out of the
+  space they could grow into. In a test forest, broken trees went from over half to none.
+- **Forests without trees.** Dynamic Trees TFC's four cactus entries give their climate as rainfall, which TFC 4 no
+  longer reads, so they counted as fitting any wetness and TFC's climate matching put a cactus first everywhere from
+  0 to 22 C. The cactus then failed on grass and the forest got no tree. The cactus entries are overridden with the
+  same numbers as groundwater.
+- **Leaves by hand.** Its leaves loot tables still use 1.20's tool conditions, which 1.21 doesn't read, so leaves
+  dropped themselves when broken by hand. Those 36 tables are overridden with the same entries and only the
+  shears/Silk Touch conditions rewritten (`#c:tools/shear`, 1.21's enchantment predicate).
+
+The data overrides are generated from the Dynamic Trees TFC jar and only written while its files still need them.
 
 ## What it doesn't do
 - AFC's own saplings stay AFC saplings and grow AFC's ordinary trees, the same way TFC saplings behave under

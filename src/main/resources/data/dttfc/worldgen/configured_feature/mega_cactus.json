@@ -1,0 +1,19 @@
+{
+  "type": "dttfc:forest_entry",
+  "config": {
+    "entry": {
+      "climate": {
+        "min_temperature": 5,
+        "max_temperature": 15,
+        "min_groundwater": 0,
+        "max_groundwater": 80
+      },
+      "normal_tree": "dttfc:noop",
+      "dead_tree": "dttfc:noop",
+      "dead_chance": 0,
+      "fallen_tree_chance": 0
+    },
+    "species": "dttfc:mega_cactus",
+    "undergrowth_species": "dttfc:mega_cactus_undergrowth"
+  }
+}

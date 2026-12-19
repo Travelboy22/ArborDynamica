@@ -438,6 +438,7 @@ def main():
         overridden.append(wood)
 
     fixed = fix_dttfc_leaves_loot()
+    climates = fix_dttfc_old_climates(overridden)
 
     write_json(f"assets/{MOD}/lang/en_us.json", dict(sorted(lang.items())))
     # Thick trunks (radius over 8) use a 48x48 "<rings>_thick" texture; tools/ThickRings.java makes the missing ones.
@@ -445,6 +446,7 @@ def main():
         for t_ in sorted(thick):
             f.write(t_ + "\n")
     print(f"{fixed} DT TFC leaves loot tables fixed")
+    print(f"{len(climates)} DT TFC climates moved from rainfall to groundwater: {', '.join(climates)}")
     print(f"{len(trees)} AFC trees, {len(overridden)} TFC climates: {', '.join(overridden)}")
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "trees.txt"), "w", encoding="utf-8", newline="\n") as f:
         for t in trees:
@@ -482,6 +484,30 @@ def fix_dttfc_leaves_loot():
             write_json(f"data/dttfc/loot_table/blocks/{fn}", table)
             count += 1
     return count
+
+
+def fix_dttfc_old_climates(skip):
+    """Dynamic Trees TFC 3.0.1's cactus entries still give their climate as min/max_rainfall, which TFC 4 no longer reads.
+    Their groundwater range then defaults to minus to plus infinity, and TFC's closest-climate maths (which adds up the
+    signed distance from each range's half-width) puts such an entry first everywhere from 0 to 22 C. The cactus then
+    fails on grass, so whole forests in that band get no trees. Override each such entry with the same numbers as
+    groundwater, which is TFC 4's measure of how wet a place is. Entries already in the new form are left alone."""
+    folder = os.path.join(DTTFC, "data/dttfc/worldgen/configured_feature")
+    fixed = []
+    for fn in sorted(os.listdir(folder)):
+        name = fn.removesuffix(".json")
+        if not fn.endswith(".json") or name in skip:
+            continue
+        feature = strip_comment(read_json(os.path.join(folder, fn)))
+        climate = feature.get("config", {}).get("entry", {}).get("climate")
+        if not climate or not any(k in climate for k in ("min_rainfall", "max_rainfall")):
+            continue
+        for old, new in (("min_rainfall", "min_groundwater"), ("max_rainfall", "max_groundwater")):
+            if old in climate:
+                climate.setdefault(new, climate.pop(old))
+        write_json(f"data/dttfc/worldgen/configured_feature/{fn}", feature)
+        fixed.append(name)
+    return fixed
 
 
 def modern_tool_predicate(pred):

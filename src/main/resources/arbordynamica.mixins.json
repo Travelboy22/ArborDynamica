@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.travelboy.arbordynamica.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DynamicForestFeatureMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

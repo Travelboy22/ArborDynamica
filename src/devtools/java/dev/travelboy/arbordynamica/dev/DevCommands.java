@@ -64,6 +64,9 @@ public final class DevCommands {
                                     IntegerArgumentType.getInteger(c, "minHeight"), IntegerArgumentType.getInteger(c, "maxHeight"),
                                     IntegerArgumentType.getInteger(c, "perRadius"))))))))
             .then(Commands.literal("check").executes(c -> check(c.getSource())))
+            .then(Commands.literal("health")
+                .then(Commands.argument("radius", IntegerArgumentType.integer(1, 12))
+                    .executes(c -> health(c.getSource(), IntegerArgumentType.getInteger(c, "radius")))))
             .then(Commands.literal("scan")
                 .then(Commands.argument("step", IntegerArgumentType.integer(64))
                     .then(Commands.argument("points", IntegerArgumentType.integer(1, 15))
@@ -113,6 +116,101 @@ public final class DevCommands {
             }
         }
         say(src, "check: " + ours().size() + " species, " + common + " families, " + problems + " problems");
+        return 1;
+    }
+
+    /**
+     * Looks for broken trees in the chunks around the player (the outer ring is loaded but not judged): branch networks
+     * with no rooty soil under them, rooty soil with no branch on top, and DT leaves with no branch within 4 blocks.
+     */
+    private static int health(CommandSourceStack src, int radius) {
+        ServerLevel level = src.getLevel();
+        BlockPos centre = BlockPos.containing(src.getPosition());
+        int ccx = centre.getX() >> 4, ccz = centre.getZ() >> 4;
+        java.util.Map<Long, String> branches = new java.util.HashMap<>();
+        java.util.Set<Long> rooty = new java.util.HashSet<>();
+        java.util.Map<Long, String> leaves = new java.util.HashMap<>();
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -radius; dx <= radius; dx++) for (int dz = -radius; dz <= radius; dz++) {
+            LevelChunk chunk = level.getChunk(ccx + dx, ccz + dz);
+            int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
+            for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
+                int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+                for (int y = top; y >= top - 48 && y > level.getMinBuildHeight(); y--) {
+                    m.set(x0 + x, y, z0 + z);
+                    BlockState st = chunk.getBlockState(m);
+                    if (st.getBlock() instanceof com.dtteam.dynamictrees.block.branch.BranchBlock b)
+                        branches.put(m.asLong(), b.getFamily().getRegistryName().toString());
+                    else if (st.getBlock() instanceof SoilBlock) rooty.add(m.asLong());
+                    else if (st.getBlock() instanceof com.dtteam.dynamictrees.block.leaves.DynamicLeavesBlock)
+                        leaves.put(m.asLong(), net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString());
+                }
+            }
+        }
+        int inner = radius - 1;
+        java.util.function.LongPredicate judged = p -> {
+            BlockPos q = BlockPos.of(p);
+            return Math.abs((q.getX() >> 4) - ccx) <= inner && Math.abs((q.getZ() >> 4) - ccz) <= inner;
+        };
+        Map<String, int[]> fam = new TreeMap<>(); // networks, unrooted
+        List<String> examples = new java.util.ArrayList<>();
+        java.util.Set<Long> seen = new java.util.HashSet<>();
+        for (long start : branches.keySet()) {
+            if (seen.contains(start)) continue;
+            java.util.ArrayDeque<Long> todo = new java.util.ArrayDeque<>(List.of(start));
+            seen.add(start);
+            long lowest = start; boolean rooted = false; int size = 0;
+            while (!todo.isEmpty()) {
+                long p = todo.pop(); size++;
+                BlockPos q = BlockPos.of(p);
+                if (q.getY() < BlockPos.of(lowest).getY()) lowest = p;
+                if (rooty.contains(q.below().asLong())) rooted = true;
+                for (Direction d : Direction.values()) {
+                    long n = q.relative(d).asLong();
+                    if (branches.containsKey(n) && seen.add(n)) todo.push(n);
+                }
+            }
+            if (!judged.test(lowest)) continue;
+            int[] c = fam.computeIfAbsent(branches.get(start), k -> new int[4]);
+            c[0]++;
+            if (!rooted) {
+                c[1]++;
+                if (examples.size() < 6) examples.add(branches.get(start) + "@" + BlockPos.of(lowest).toShortString() + "x" + size);
+            }
+        }
+        int emptyRooty = 0;
+        for (long r : rooty) if (judged.test(r) && !branches.containsKey(BlockPos.of(r).above().asLong())) emptyRooty++;
+        Map<String, Integer> orphan = new TreeMap<>();
+        int leafTotal = 0;
+        for (var e : leaves.entrySet()) {
+            if (!judged.test(e.getKey())) continue;
+            leafTotal++;
+            BlockPos q = BlockPos.of(e.getKey());
+            boolean near = false;
+            for (int dx = -4; dx <= 4 && !near; dx++) for (int dy = -4; dy <= 4 && !near; dy++) for (int dz = -4; dz <= 4 && !near; dz++)
+                if (branches.containsKey(q.offset(dx, dy, dz).asLong())) near = true;
+            if (!near) {
+                orphan.merge(e.getValue(), 1, Integer::sum);
+                if (examples.size() < 10) examples.add("leaf " + e.getValue() + "@" + q.toShortString());
+            }
+        }
+        ChunkData data = ChunkData.get(level, centre);
+        StringBuilder sb = new StringBuilder("health ").append(centre.getX()).append(' ').append(centre.getZ())
+            .append(" forest=").append(data.getForestType())
+            .append(String.format(" T=%.1f GW=%.0f RV=%.2f", EnvironmentHelpers.adjustAvgTempForElev(centre.getY(), data.getAverageSeaLevelTemp(centre)),
+                data.getAverageGroundwater(centre), data.getRainVariance(centre)))
+            .append(" | ");
+        int nets = 0, bad = 0;
+        for (var e : fam.entrySet()) {
+            nets += e.getValue()[0]; bad += e.getValue()[1];
+            sb.append(e.getKey().replace("arbordynamica:", "").replace("dttfc:", "t:")).append(' ')
+                .append(e.getValue()[0]).append(e.getValue()[1] > 0 ? "(" + e.getValue()[1] + " broken)" : "").append(", ");
+        }
+        sb.append("| trees ").append(nets).append(" broken ").append(bad).append(" emptyRooty ").append(emptyRooty)
+            .append(" leaves ").append(leafTotal).append(" loose ").append(orphan.values().stream().mapToInt(Integer::intValue).sum());
+        say(src, sb.toString());
+        if (!orphan.isEmpty()) say(src, "loose leaves: " + orphan);
+        if (!examples.isEmpty()) say(src, "examples: " + String.join("; ", examples));
         return 1;
     }
 
