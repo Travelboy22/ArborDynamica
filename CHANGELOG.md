@@ -12,5 +12,6 @@ First release, for NeoForge 1.21.1.
 - Fixes carried for Dynamic Trees TFC 3.0.1's world generation: dead trees and undergrowth bushes no longer land in
   the forest's living trees (no more floating crowns, trunkless branches, empty root blocks or loose leaves), and
   forests from 0 to 22 C get their trees again (its cactus climates were in a form TFC 4 no longer reads).
+- Dead trees stay in TFC's dead forests; ordinary forests are no longer about a quarter dead.
 - AFC's giants (Coast Redwood, Redcedar, Teak, Ipe, Ironwood, Columnar Araucaria, Eucalyptus, Ginkgo, Kauri, Rauli
   Beech, Acacia Koa) generate big with their own shapes and grow taller.

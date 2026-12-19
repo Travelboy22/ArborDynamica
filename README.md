@@ -44,6 +44,10 @@ fixes for TFC's trees as well as AFC's.
   living trees, which left crowns floating without trunks, bare branch pieces, empty root blocks and loose leaves.
   A mixin now skips a dead tree where another tree's branches are within its reach, and keeps bushes out of the
   space they could grow into. In a test forest, broken trees went from over half to none.
+- **Ordinary forests a quarter dead.** The dead-forest pass also adds as many dead trees as the forest has living
+  ones, everywhere. TFC's own dead trees are small snags; Dynamic Trees TFC's are full-size bare trees. The pass now only
+  runs in TFC's dead forests (patches where TFC means every tree to be dead). Living forests keep Dynamic Trees TFC's
+  odd dead tree, one in 75.
 - **Forests without trees.** Dynamic Trees TFC's four cactus entries give their climate as rainfall, which TFC 4 no
   longer reads, so they counted as fitting any wetness and TFC's climate matching put a cactus first everywhere from
   0 to 22 C. The cactus then failed on grass and the forest got no tree. The cactus entries are overridden with the

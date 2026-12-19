@@ -4,6 +4,7 @@
   "package": "dev.travelboy.arbordynamica.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "DeadForestFeatureMixin",
     "DynamicForestFeatureMixin"
   ],
   "injectors": {
