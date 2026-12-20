@@ -9,7 +9,7 @@ generating at all.
 
 Arbor Dynamica is a separate bridge between them. ArborFirmaCraft, Dynamic Trees and Dynamic Trees TFC are used
 exactly as their authors ship them; their jars are not changed. The fixes below for Dynamic Trees TFC's world
-generation are data overrides and one small mixin, applied while the game runs.
+generation are data overrides and two small mixins, applied while the game runs.
 
 ## What it does
 - All 59 of AFC's trees become Dynamic Trees, on all 21 AFC woods plus the TFC woods AFC's variants grow on
